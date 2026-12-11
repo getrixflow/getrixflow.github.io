@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, hero, note, chapters, plate, trackers, safety, plans, included, setup, faq } from '../data/site';
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero__kicker" data-reveal="fade" data-intro>A Claude Code plugin for teams</p>
+    <h1 id="hero-title" class="hero__title" data-split="words" data-intro>{hero.title}</h1>
+    <div class="hero__row">
+      <p class="hero__lede" data-reveal="up" data-intro data-delay="0.35">{hero.lede}</p>
+      <div class="hero__cta" data-reveal="up" data-intro data-delay="0.45">
+        <a class="btn" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Start 14 days free</span></a>
+        <a class="arrow" href="#handover">See a handover <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero__terms" data-reveal="up" data-intro data-delay="0.55">
+      <figure class="term term--alex">
+        <figcaption class="term__bar"><span class="term__who">alex</span><span class="term__time">Tue 17:42</span></figcaption>
+        <pre class="term__body"><span class="p">&gt;</span> /rixflow:checkpoint
+Saved checkpoint for {note.task}.
+Synced to the hub.</pre>
+      </figure>
+      <figure class="term term--sam">
+        <figcaption class="term__bar"><span class="term__who">sam</span><span class="term__time">Wed 09:10</span></figcaption>
+        <pre class="term__body"><span class="p">&gt;</span> /rixflow:resume {note.task}
+Picking up {note.task} where alex stopped.<span class="caret" aria-hidden="true"></span></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section id="handover" class="handover" aria-labelledby="handover-title" data-handover>
+    <div class="handover__stage">
+      <div class="handover__head">
+        <h2 id="handover-title" class="h2">One task, two people, one night apart.</h2>
+        <ol class="chapters">
+          {chapters.map((c, i) => (
+            <li class="chapter" data-chapter={i} data-who={c.who}>
+              <p class="chapter__time"><span class="mono">{c.time}</span> {c.who}</p>
+              <h3 class="chapter__h">{c.heading}</h3>
+              <p class="chapter__text">{c.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="handover__terms">
+        <figure class="term term--alex" data-term="alex">
+          <figcaption class="term__bar"><span class="term__who">alex</span><span class="term__time">Tue 17:42</span></figcaption>
+          <div class="term__body">
+            <p class="cmd"><span class="p">&gt;</span> /rixflow:checkpoint</p>
+            <div class="note" data-note>
+              <p class="note__title">checkpoint {note.task}: {note.title}</p>
+              <dl>
+                {note.fields.map((f) => (
+                  <div class="note__row" data-line><dt>{f.key}</dt><dd>{f.value}</dd></div>
+                ))}
+              </dl>
+            </div>
+            <p class="commit" data-commit>committed <span class="hash">{note.hash}</span> to the hub, pushed</p>
+          </div>
+        </figure>
+        <div class="carry" aria-hidden="true" data-carry><span class="carry__hash">{note.hash}</span><span class="carry__task">{note.task}</span></div>
+        <figure class="term term--sam" data-term="sam">
+          <figcaption class="term__bar"><span class="term__who">sam</span><span class="term__time">Wed 09:10</span></figcaption>
+          <div class="term__body">
+            <p class="cmd"><span class="p">&gt;</span> /rixflow:resume {note.task}</p>
+            <div class="resume" data-resume>
+              <p data-rline>Read checkpoint <span class="hash">{note.hash}</span> from alex.</p>
+              <p data-rline>Phase {note.fields[0].value}. Ruled out: a longer gateway timeout.</p>
+              <p data-rline class="resume__next">Next: {note.fields[5].value.toLowerCase()}.</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate" aria-labelledby="plate-title">
+    <div class="plate__intro">
+      <h2 id="plate-title" class="h2">What is on your plate.</h2>
+      <p class="plate__lede">Type /rixflow:plate and Claude lists your work. These are the parts that make the handover possible.</p>
+    </div>
+    <ol class="plate__list">
+      {plate.map((item, i) => (
+        <li class="plate__row" data-reveal="up" data-delay={String(i * 0.05)}>
+          <span class="plate__n" aria-hidden="true">{i + 1}.</span>
+          <h3 class="plate__name">{item.name}</h3>
+          <p class="plate__text">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="shot" aria-labelledby="shot-title">
+    <figure class="shot__fig" data-reveal="clip">
+      <img src="/assets/tui.svg" width="1280" height="720" loading="lazy" decoding="async"
+        alt="Claude Code with RixFlow: the plate on the left, the RixFlow pane on the right with the current task, inbox, paused work and sprint, and a new-message band above the prompt." />
+    </figure>
+    <div class="shot__text">
+      <h2 id="shot-title" class="h3">It lives where you already work.</h2>
+      <p>The RixFlow pane shows your current task, inbox and paused work next to the chat. It reads the hub directly, so it costs no tokens.</p>
+      <p class="trackers">Tickets from {trackers.slice(0, -1).join(', ')} and {trackers[trackers.length - 1]}.</p>
+    </div>
+  </section>
+
+  <section class="safety" aria-labelledby="safety-title">
+    <h2 id="safety-title" class="h2 safety__h">Built so nothing leaks.</h2>
+    <ul class="safety__list">
+      {safety.map((s) => (<li data-split="lines">{s}</li>))}
+    </ul>
+  </section>
+
+  <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+    <div class="pricing__head">
+      <h2 id="pricing-title" class="h2">One price per person.</h2>
+      <p>Prices in US dollars. Polar handles payment, tax and invoices as merchant of record.</p>
+    </div>
+    <div class="plans">
+      {plans.map((p) => (
+        <article class={`plan plan--${p.id}`}>
+          <h3 class="plan__name">{p.name}</h3>
+          <p class="plan__price"><span class="plan__cur" aria-hidden="true">$</span><span class="sr-only">US dollars </span>{p.price}</p>
+          <p class="plan__per">{p.per}</p>
+          <p class="plan__note">{p.note}</p>
+        </article>
+      ))}
+    </div>
+    <div class="pricing__foot">
+      <ul class="included">
+        {included.map((x) => (<li>{x}</li>))}
+      </ul>
+      <a class="btn btn--big" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Start 14 days free</span></a>
+    </div>
+  </section>
+
+  <section class="setup" aria-labelledby="setup-title">
+    <div class="setup__steps">
+      <h2 id="setup-title" class="h2">Running in ten minutes.</h2>
+      <ol>
+        {setup.map((s) => (
+          <li class="step">
+            <h3 class="step__h">{s.step}</h3>
+            {s.text && <p>{s.text}</p>}
+            {s.cmd && <pre class="cmdblock"><code>{s.cmd}</code></pre>}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <figure class="setup__fig" data-reveal="clip">
+      <img src="/assets/setup.svg" width="1280" height="720" loading="lazy" decoding="async"
+        alt="The RixFlow setup in a terminal: a Jira token typed as masked input, then a preview of how tickets map to projects, statuses, sprints and urgency." />
+    </figure>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="h3">Questions</h2>
+    <dl>
+      {faq.map((f) => (<div class="faq__row"><dt>{f.q}</dt><dd>{f.a}</dd></div>))}
+    </dl>
+  </section>
+</Base>

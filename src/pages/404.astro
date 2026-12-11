@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="No checkpoint here" description="This page does not exist. Nobody left a checkpoint at this address, so there is nothing to resume.">
+  <section class="lost">
+    <figure class="term term--sam lost__term">
+      <figcaption class="term__bar"><span class="term__who">you</span><span class="term__time">now</span></figcaption>
+      <pre class="term__body"><span class="p">&gt;</span> /rixflow:resume this-page
+No checkpoint found for this path.
+Nobody paused anything here.<span class="caret" aria-hidden="true"></span></pre>
+    </figure>
+    <h1 class="lost__title" data-split="words" data-intro>Nothing to pick up here.</h1>
+    <a class="btn" href="/" data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Back to the start</span></a>
+  </section>
+</Base>

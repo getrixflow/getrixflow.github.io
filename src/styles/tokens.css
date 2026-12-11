@@ -1,0 +1,44 @@
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Martian Mono'; src: url('/fonts/martian-mono-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Martian Mono'; src: url('/fonts/martian-mono-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  /* Night terminal, two people. */
+  --c-bg: #0f0e0d;
+  --c-fg: #ede8e1;
+  --c-muted: #a39a8f;
+  --c-line: rgb(237 232 225 / 0.12);
+  --c-accent: #d97757;      /* alex: the one who hands over */
+  --c-sam: #8fb8f0;         /* sam: the one who resumes */
+  --c-curtain: var(--c-accent);
+  --c-panel: #171513;       /* terminal window */
+
+  --f-display: 'Supreme', ui-sans-serif, system-ui, sans-serif;
+  --f-body: 'Supreme', ui-sans-serif, system-ui, sans-serif;
+  --f-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --t-mega: clamp(3.4rem, 0.8rem + 11vw, 13rem);
+  --t-xl: clamp(2.4rem, 1.2rem + 4.6vw, 5.6rem);
+  --t-l: clamp(1.6rem, 1.15rem + 1.8vw, 2.75rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+  --t-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
+  --t-mono: clamp(0.72rem, 0.66rem + 0.22vw, 0.86rem);
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --cols: 12;
+
+  --radius: 0px;
+  --radius-term: 6px;
+
+  --z-gl: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+}

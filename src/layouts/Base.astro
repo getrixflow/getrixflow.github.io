@@ -1,0 +1,109 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../data/site';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = site.description, image = '/og.png' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+const path = Astro.url.pathname;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: site.name,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Linux, Windows',
+  description: site.description,
+  url: site.url,
+  offers: [
+    { '@type': 'Offer', price: '9', priceCurrency: 'USD', url: site.buy },
+  ],
+};
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0f0e0d" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/supreme-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/martian-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true"><div class="curtain__panel"><span class="curtain__label">carrying the note</span></div></div>
+    <header class="frame" transition:persist="frame">
+      <a class="frame__mark" href="/" aria-label="RixFlow home">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h11l-3-3M21 17H10l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+        <span>RixFlow</span>
+      </a>
+      <nav class="frame__nav" aria-label="Main">
+        <a class="draw" href="/#handover" aria-current={path === '/' ? undefined : undefined}>How it works</a>
+        <a class="draw" href="/#pricing">Pricing</a>
+        <a class="draw" href="/terms/" aria-current={path.startsWith('/terms') ? 'page' : undefined}>Terms</a>
+        <a class="btn btn--small" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Try free</span></a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="foot">
+      <p class="foot__big" aria-hidden="true">Hand it over.</p>
+      <div class="foot__grid">
+        <div>
+          <p class="foot__label">Get RixFlow</p>
+          <a class="btn" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Start 14 days free</span></a>
+        </div>
+        <div>
+          <p class="foot__label">Support</p>
+          <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div>
+          <p class="foot__label">Small print</p>
+          <ul class="foot__links">
+            <li><a class="link" href="/terms/">Terms, license and privacy</a></li>
+            <li><a class="link" href={site.github}>RixFlow on GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot__colophon">© 2026 Hristijan Nikoloski. Set in Supreme and Martian Mono. Payments by Polar, merchant of record.</p>
+    </footer>
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>
