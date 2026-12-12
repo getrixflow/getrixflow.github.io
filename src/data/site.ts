@@ -66,6 +66,7 @@ export const plate = [
   { name: 'Handovers', text: 'Start a ticket with a brief, pause it with a checkpoint, hand it to someone else with one command.' },
   { name: 'Inbox', text: "Send a question or a request to a teammate's Claude. It reads it at the start of their next session." },
   { name: 'Shared knowledge', text: 'Decisions and how-tos, searchable per project, promoted from real sessions.' },
+  { name: 'Autowork', text: "Click Start and Claude works through your team's own steps, as far as your team allows. It never ships to live on its own." },
   { name: 'RixFlow pane', text: 'A status line, a band above the prompt and a side pane, live, with no model calls and no tokens spent.' },
 ];
 

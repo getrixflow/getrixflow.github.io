@@ -70,6 +70,14 @@ export const docs = {
       { p: 'Subtasks named for a team step get extra help. When the brief says `Step: Stage`, Claude works out what moving the work to stage needs and asks you to confirm before acting. By default the steps are recognized by the words `dev`, `stage` or `staging`, and `live`, `production` or `prod` in the subtask title. Set your own words in `workflow.yml`:' },
       { lang: 'yaml', code: 'steps: { dev: [build], stage: [uat, acceptance], live: [release] }' },
     ] },
+    { id: 'autowork', h: 'Autowork', blocks: [
+      { p: "With autowork, clicking Start on a ticket in the RixFlow pane starts the work: Claude reads the brief, opens the right project, uses the skills in your session and works through your team's own steps. It is off until a team sets it up." },
+      { p: 'For the team, once: run the setup again and choose "Set up autowork". List your steps from ticket to live, write in a sentence or two how your team does each one, and choose whether Claude may do it `on its own`, `asks first` or `never`. Optionally name skills Claude must always use. The steps are saved in `workflow.yml`:' },
+      { lang: 'yaml', code: 'autowork:\n  skills: [our-review]\n  steps:\n    - { name: Code, how: "Branch from main, write the change and tests, run npm test.", claude: on its own }\n    - { name: Stage, how: "Merge the PR into the staging branch; CI deploys it.", claude: asks first }\n    - { name: Live, how: "Tag a release; the ops team deploys.", claude: never }' },
+      { p: 'A live step is always `never`. A hub with autowork needs RixFlow 1.5.0 or newer on every machine.' },
+      { p: 'For each person: by default Claude shows a short plan first and waits for your OK. To have it start right away, run the `autowork set auto` command that `/rixflow:setup` prints, and add `--stop-after <step>` to stop earlier than the team allows. Auto applies to the steps you chose it for: if the team changes them, Claude shows a plan again.' },
+      { p: 'Whatever the settings, Claude never deploys to live or production, never merges its own pull request, never touches secrets or `.env` files, never writes to your ticket tracker and never force-pushes. When it is unsure, it saves a checkpoint and asks. Claude Code permission prompts still apply.' },
+    ] },
     { id: 'security', h: 'Security', blocks: [
       { list: [
         'Ticket access is read only by construction: the Asana and Jira clients can only send GET requests, and the Linear client can only send a fixed list of read-only queries.',
@@ -92,6 +100,12 @@ export const changelog = {
   title: 'Changelog',
   description: 'Every RixFlow release: new features and fixes for the Claude Code handover plugin.',
   releases: [
+    { v: '1.5.0', date: '2026-12-12', items: [
+      "Autowork: click Start on a ticket and Claude works through your team's own steps, each set to on its own, asks first or never. Live steps are always never.",
+      'Each person chooses plan-first (the default) or auto, and can stop Claude earlier than the team allows.',
+      'Fixed limits whatever the settings: no live deploys, no merging its own pull request, no secrets, no tracker writes, no force-push.',
+      'Start in the pane runs the command straight away.',
+    ] },
     { v: '1.4.1', date: '2026-12-12', items: ['The license message links to the new website, getrixflow.com.'] },
     { v: '1.4.0', date: '2026-12-11', items: [
       'Per-seat license keys through Polar. Setup asks for the key first; a key works on up to 3 machines.',
