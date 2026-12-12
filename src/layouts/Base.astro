@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { site, plans, faq } from '../data/site';
+import { SEARCH_DOCS, SEARCH_ENDPOINT, SEARCH_INSTRUCTIONS } from '../data/agents';
 import '../styles/tokens.css';
 import '../styles/engine.css';
 import '../styles/site.css';
@@ -67,6 +68,10 @@ const jsonLd = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta name="agent:instructions" content={SEARCH_INSTRUCTIONS} />
+    <meta name="agent:endpoint" content={SEARCH_ENDPOINT} />
+    <meta name="agent:method" content="GET" />
+    <meta name="agent:documentation" content={SEARCH_DOCS} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />

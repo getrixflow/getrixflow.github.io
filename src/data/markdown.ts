@@ -1,6 +1,7 @@
 // Markdown versions of the pages, for agents and LLMs (served as /index.md, /terms.md, /llms.txt, /llms-full.txt).
 import { docs, changelog, integrations, type Integration } from './docs';
 import { blockMd } from './render';
+import { agentFrontMatter } from './agents';
 import { site, hero, note, chapters, plate, trackers, safety, plans, included, setup, faq, terms } from './site';
 
 const abs = (path: string) => new URL(path, site.url).href;
@@ -115,5 +116,6 @@ export const llmsFull = (): string => [
   homeMarkdown(), docsMarkdown(), ...integrations.map(integrationMarkdown), changelogMarkdown(), termsMarkdown(),
 ].join('\n---\n\n');
 
+// Page twins (text/markdown) carry the agent front matter; llms.txt files (text/plain) do not.
 export const markdownResponse = (body: string, type = 'text/markdown') =>
-  new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
+  new Response(type === 'text/markdown' ? agentFrontMatter + body : body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });

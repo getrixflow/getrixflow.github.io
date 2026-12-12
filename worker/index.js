@@ -33,9 +33,48 @@ function withHeaders(res, extra) {
   return out;
 }
 
+// Site search for agents: GET /.well-known/search?q=... over /search-index.json (built with the site).
+const STOP = new Set(['a', 'an', 'and', 'the', 'to', 'of', 'in', 'on', 'for', 'is', 'it', 'how', 'do', 'i', 'can', 'what', 'with', 'my', 'does']);
+export const terms = (q) => q.toLowerCase().split(/[^a-z0-9$]+/).filter((t) => t && !STOP.has(t));
+
+export function rank(index, query, limit = 5) {
+  const words = terms(query);
+  if (!words.length) return [];
+  return index
+    .map((e) => {
+      const title = e.title.toLowerCase();
+      const text = e.text.toLowerCase();
+      let score = 0;
+      for (const w of words) {
+        if (title.includes(w)) score += 3;
+        score += Math.min(text.split(w).length - 1, 5);
+      }
+      return { e, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.e);
+}
+
+const md = (body, status = 200, extra = {}) =>
+  new Response(body, { status, headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Accept-Query': 'text/plain', 'Cache-Control': 'public, max-age=300', ...extra } });
+
+async function search(url) {
+  const query = (url.searchParams.get('q') ?? '').trim().slice(0, 200);
+  if (!query) return md('# Search results for: ""\n\nAdd a query: /.well-known/search?q=your+question\n', 400);
+  const res = await fetch(new URL('/search-index.json', url));
+  if (!res.ok) return md('# Search is unavailable\n\nTry again shortly, or read /llms-full.txt.\n', 503, { 'Retry-After': '60' });
+  const hits = rank(await res.json(), query);
+  const head = `# Search results for: "${query.replace(/"/g, "'")}"\n\n`;
+  if (!hits.length) return md(`${head}No results. The whole site is in one file: ${url.origin}/llms-full.txt\n`);
+  return md(head + hits.map((h) => `## [${h.title}](${h.url})\n\n${h.text}\n`).join('\n'));
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.pathname === '/.well-known/search' && (request.method === 'GET' || request.method === 'HEAD')) return search(url);
     const twin = twinOf(url.pathname);
     if (!twin || (request.method !== 'GET' && request.method !== 'HEAD')) return fetch(request);
 
