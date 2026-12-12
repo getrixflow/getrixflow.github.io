@@ -11,8 +11,10 @@ interface Props {
   image?: string;
   // The page's Markdown twin, for agents.
   markdown?: string;
+  // Trail below Home, for BreadcrumbList structured data.
+  breadcrumb?: { name: string; path: string }[];
 }
-const { title, description = site.description, image = '/og.png', markdown } = Astro.props;
+const { title, description = site.description, image = '/og.png', markdown, breadcrumb } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL(image, Astro.site ?? site.url).href;
@@ -38,6 +40,12 @@ const jsonLd = {
         description: `$${p.price} ${p.per}, 14-day free trial`,
       })),
     },
+    ...(breadcrumb ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumb].map((b, i) => ({
+        '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, site.url).href,
+      })),
+    }] : []),
     ...(path === '/' ? [{
       '@type': 'FAQPage',
       mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -91,6 +99,7 @@ const jsonLd = {
       <nav class="frame__nav" aria-label="Main">
         <a class="draw" href="/#handover" aria-current={path === '/' ? undefined : undefined}>How it works</a>
         <a class="draw" href="/#pricing">Pricing</a>
+        <a class="draw" href="/docs/" aria-current={path.startsWith('/docs') ? 'page' : undefined}>Docs</a>
         <a class="draw" href="/terms/" aria-current={path.startsWith('/terms') ? 'page' : undefined}>Terms</a>
         <a class="btn btn--small" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Try free</span></a>
       </nav>
@@ -110,8 +119,18 @@ const jsonLd = {
           <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
         </div>
         <div>
-          <p class="foot__label">Small print</p>
+          <p class="foot__label">Trackers</p>
           <ul class="foot__links">
+            <li><a class="link" href="/integrations/asana/">Asana</a></li>
+            <li><a class="link" href="/integrations/jira/">Jira</a></li>
+            <li><a class="link" href="/integrations/linear/">Linear</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot__label">More</p>
+          <ul class="foot__links">
+            <li><a class="link" href="/docs/">Docs</a></li>
+            <li><a class="link" href="/changelog/">Changelog</a></li>
             <li><a class="link" href="/terms/">Terms, license and privacy</a></li>
             <li><a class="link" href={site.github}>RixFlow on GitHub</a></li>
           </ul>

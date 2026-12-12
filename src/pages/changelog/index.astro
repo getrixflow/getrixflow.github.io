@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { changelog } from '../../data/docs';
+import { inline } from '../../data/render';
+---
+<Base title="Changelog" description={changelog.description} markdown="/changelog.md" breadcrumb={[{ name: 'Changelog', path: '/changelog/' }]}>
+  <article class="doc">
+    <header class="doc__head">
+      <p class="doc__kicker mono">git log --tags</p>
+      <h1 class="doc__title" data-split="lines" data-intro>{changelog.title}</h1>
+    </header>
+    {changelog.releases.map((r) => (
+      <section class="doc__sec release" aria-labelledby={`v${r.v}`}>
+        <h2 id={`v${r.v}`}><span>{r.v}</span> <time class="mono release__date" datetime={r.date}>{r.date}</time></h2>
+        <ul class="doc__list">{r.items.map((x) => <li set:html={inline(x)} />)}</ul>
+      </section>
+    ))}
+  </article>
+</Base>

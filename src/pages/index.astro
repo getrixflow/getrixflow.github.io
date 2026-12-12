@@ -98,7 +98,7 @@ Picking up {note.task} where alex stopped.<span class="caret" aria-hidden="true"
     <div class="shot__text">
       <h2 id="shot-title" class="h3">It lives where you already work.</h2>
       <p>The RixFlow pane shows your current task, inbox and paused work next to the chat. It reads the hub directly, so it costs no tokens.</p>
-      <p class="trackers">Tickets from {trackers.slice(0, -1).join(', ')} and {trackers[trackers.length - 1]}.</p>
+      <p class="trackers">Tickets from <a class="link" href="/integrations/asana/">Asana</a>, <a class="link" href="/integrations/jira/">Jira Cloud and self-hosted Jira</a>, and <a class="link" href="/integrations/linear/">Linear</a>.</p>
     </div>
   </section>
 
@@ -118,7 +118,7 @@ Picking up {note.task} where alex stopped.<span class="caret" aria-hidden="true"
       {plans.map((p) => (
         <article class={`plan plan--${p.id}`}>
           <h3 class="plan__name">{p.name}</h3>
-          <p class="plan__price"><span class="plan__cur" aria-hidden="true">$</span><span class="sr-only">US dollars </span>{p.price}</p>
+          <p class="plan__price">{p.price}<span class="plan__cur" aria-hidden="true">$</span><span class="sr-only"> US dollars</span></p>
           <p class="plan__per">{p.per}</p>
           <p class="plan__note">{p.note}</p>
         </article>
@@ -135,6 +135,7 @@ Picking up {note.task} where alex stopped.<span class="caret" aria-hidden="true"
   <section class="setup" aria-labelledby="setup-title">
     <div class="setup__steps">
       <h2 id="setup-title" class="h2">Running in ten minutes.</h2>
+      <p class="setup__more">Every step in detail: <a class="link" href="/docs/">the docs</a>.</p>
       <ol>
         {setup.map((s) => (
           <li class="step">

@@ -1,4 +1,6 @@
 // Markdown versions of the pages, for agents and LLMs (served as /index.md, /terms.md, /llms.txt, /llms-full.txt).
+import { docs, changelog, integrations, type Integration } from './docs';
+import { blockMd } from './render';
 import { site, hero, note, chapters, plate, trackers, safety, plans, included, setup, faq, terms } from './site';
 
 const abs = (path: string) => new URL(path, site.url).href;
@@ -74,6 +76,9 @@ export function llmsTxt(): string {
     '## Pages',
     '',
     `- [Home](${abs('/index.md')}): what RixFlow does, how a handover works, features, security, pricing, setup and FAQ`,
+    `- [Docs](${abs('/docs.md')}): install, setup, commands, the workflow file, security`,
+    ...integrations.map((i) => `- [${i.title}](${abs(`/integrations/${i.slug}.md`)}): ${i.description}`),
+    `- [Changelog](${abs('/changelog.md')}): every release`,
     `- [Terms, license and privacy](${abs('/terms.md')}): what a seat covers, license keys, trial, privacy, support`,
     '',
     '## Buy',
@@ -88,7 +93,27 @@ export function llmsTxt(): string {
   ].join('\n');
 }
 
-export const llmsFull = (): string => `${homeMarkdown()}\n---\n\n${termsMarkdown()}`;
+export const docsMarkdown = (): string => [
+  `# ${docs.title}`, '', docs.lede, '',
+  ...docs.sections.flatMap((s) => [`## ${s.h}`, '', ...s.blocks.flatMap((b) => [blockMd(b), ''])]),
+].join('\n');
+
+export const changelogMarkdown = (): string => [
+  `# ${changelog.title}`, '',
+  ...changelog.releases.flatMap((r) => [`## ${r.v} (${r.date})`, '', ...r.items.map((x) => `- ${x}`), '']),
+].join('\n');
+
+export const integrationMarkdown = (i: Integration): string => [
+  `# ${i.title}`, '', i.intro, '',
+  `## Connecting ${i.name}`, '', i.connect, '',
+  `## How ${i.name} maps to RixFlow`, '', ...i.maps.map((m) => `- ${m}`), '',
+  '## Read only', '', i.readonly, '',
+  `Every plan starts with 14 days free: ${site.buy}`, '',
+].join('\n');
+
+export const llmsFull = (): string => [
+  homeMarkdown(), docsMarkdown(), ...integrations.map(integrationMarkdown), changelogMarkdown(), termsMarkdown(),
+].join('\n---\n\n');
 
 export const markdownResponse = (body: string, type = 'text/markdown') =>
   new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });

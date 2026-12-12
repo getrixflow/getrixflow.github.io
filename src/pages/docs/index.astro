@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Blocks from '../../components/Blocks.astro';
+import { docs } from '../../data/docs';
+---
+<Base title="Docs" description={docs.description} markdown="/docs.md" breadcrumb={[{ name: 'Docs', path: '/docs/' }]}>
+  <article class="doc doc--wide">
+    <header class="doc__head">
+      <p class="doc__kicker mono">docs.md</p>
+      <h1 class="doc__title" data-split="lines" data-intro>{docs.title}</h1>
+      <p class="doc__lede">{docs.lede}</p>
+    </header>
+    <nav class="doc__toc" aria-label="On this page">
+      <p class="doc__toc-label mono">On this page</p>
+      <ol>{docs.sections.map((s) => <li><a class="draw" href={`#${s.id}`}>{s.h}</a></li>)}</ol>
+    </nav>
+    <div class="doc__body">
+      {docs.sections.map((s) => (
+        <section class="doc__sec" aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.h}</h2>
+          <Blocks blocks={s.blocks} />
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>

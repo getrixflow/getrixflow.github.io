@@ -227,8 +227,9 @@ html:not(.motion) .chapter { opacity: 1; }
 .foot__big { font-family: var(--f-display); font-weight: 500; font-size: clamp(3.6rem, 0.4rem + 13.4vw, 15.5rem); line-height: 0.85; letter-spacing: -0.06em; margin-left: -0.06em; white-space: nowrap; }
 .foot__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: calc(var(--u) * 6); row-gap: 2rem; }
 .foot__grid > div:nth-child(1) { grid-column: 1 / span 4; }
-.foot__grid > div:nth-child(2) { grid-column: 7 / span 3; }
-.foot__grid > div:nth-child(3) { grid-column: 10 / span 3; }
+.foot__grid > div:nth-child(2) { grid-column: 5 / span 3; }
+.foot__grid > div:nth-child(3) { grid-column: 8 / span 2; }
+.foot__grid > div:nth-child(4) { grid-column: 10 / span 3; }
 .foot__label { font-family: var(--f-mono); font-size: var(--t-xs); margin-bottom: 0.7rem; color: var(--c-bg); opacity: 1; }
 .foot__links { list-style: none; padding: 0; display: grid; gap: 0.2rem; }
 .foot .link { display: inline-block; padding-block: 0.25rem; }
@@ -256,6 +257,33 @@ html:not(.motion) .chapter { opacity: 1; }
 .doc__sec p { color: var(--c-muted); max-width: 56ch; }
 .doc__sec p + p { margin-top: 0.7rem; }
 .doc__sec .link { color: var(--c-fg); }
+
+/* ---------- Docs, changelog, integrations ---------- */
+.doc__sec code, .doc__lede code, .setup__more code { font-family: var(--f-mono); font-size: 0.86em; color: var(--c-fg); background: rgb(237 232 225 / 0.07); padding: 0.1em 0.35em; border-radius: 3px; }
+.doc__sec .cmdblock { margin: 0.6rem 0 0.9rem; }
+.doc__sec .cmdblock code { background: none; padding: 0; font-size: 1em; }
+.doc__sec p + .cmdblock, .doc__sec .cmdblock + p { margin-top: 0.7rem; }
+.doc__list { list-style: none; padding: 0; display: grid; gap: 0.55rem; color: var(--c-muted); max-width: 60ch; }
+.doc__list li { position: relative; padding-left: 1.4rem; }
+.doc__list li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 1px; background: var(--c-accent); }
+.doc__table { overflow-x: auto; margin: 0.4rem 0 0.8rem; }
+.doc__table table { border-collapse: collapse; width: 100%; font-size: var(--t-s); }
+.doc__table th, .doc__table td { text-align: left; vertical-align: top; padding: 0.65rem 1rem 0.65rem 0; border-bottom: 1px solid var(--c-line); }
+.doc__table th { font-family: var(--f-mono); font-weight: 400; font-size: var(--t-xs); color: var(--c-muted); }
+.doc__table td { color: var(--c-muted); }
+.doc__table td:first-child { white-space: nowrap; }
+.doc--wide .doc__toc { grid-column: 1 / span 4; position: sticky; top: calc(var(--u) * 9); align-self: start; }
+.doc--wide .doc__body { grid-column: 7 / span 6; }
+.doc--wide .doc__body .doc__sec { grid-column: auto; }
+.doc__toc-label { font-size: var(--t-xs); color: var(--c-muted); margin-bottom: 0.8rem; }
+.doc__toc ol { list-style: none; padding: 0; display: grid; gap: 0.1rem; font-size: var(--t-s); }
+.doc__toc a { display: inline-block; padding: 0.3rem 0; color: var(--c-muted); }
+@media (hover: hover) { .doc__toc a:hover { color: var(--c-fg); } }
+.doc__sec h2 { scroll-margin-top: calc(var(--u) * 9); }
+.release h2 { display: flex; align-items: baseline; gap: 1rem; }
+.release h2 span { font-size: var(--t-l); letter-spacing: -0.03em; }
+.release__date { font-size: var(--t-xs); color: var(--c-muted); font-weight: 400; }
+.setup__more { margin-top: 1rem; color: var(--c-muted); }
 
 /* ---------- 404 ---------- */
 .lost { min-height: 100svh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: center; padding: calc(var(--u) * 10) var(--gutter); row-gap: calc(var(--u) * 4); }
@@ -290,6 +318,14 @@ html:not(.motion) .chapter { opacity: 1; }
   .pricing__head .h2, .pricing__head p, .plan--month, .plan--year, .included, .pricing__foot .btn,
   .setup__steps, .setup__fig, .faq .h3, .faq dl, .doc__head, .doc__sec, .lost__term, .lost__title, .lost .btn,
   .foot__grid > div:nth-child(n) { grid-column: 1 / -1; }
+  .foot__grid > div:nth-child(3) { grid-column: 1 / span 6; }
+  .foot__grid > div:nth-child(4) { grid-column: 7 / span 6; }
+  .doc__toc { display: none; }
+  .doc__table table, .doc__table tbody, .doc__table tr, .doc__table td { display: block; }
+  .doc__table thead { display: none; }
+  .doc__table tr { padding: 0.7rem 0; border-bottom: 1px solid var(--c-line); }
+  .doc__table td { border: 0; padding: 0.15rem 0; white-space: normal !important; }
+  .doc--wide .doc__body { grid-column: 1 / -1; }
   .plate__intro { position: static; margin-bottom: 2rem; }
   .shot__text { margin-top: 1.6rem; }
   .safety__list li:nth-child(n) { margin-left: 0; }

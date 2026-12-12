@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { integrations, type Integration } from '../../data/docs';
+import { inline } from '../../data/render';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return integrations.map((i) => ({ params: { slug: i.slug }, props: { i } }));
+}
+const { i } = Astro.props as { i: Integration };
+const others = integrations.filter((o) => o.slug !== i.slug);
+---
+<Base title={i.title} description={i.description} markdown={`/integrations/${i.slug}.md`}
+  breadcrumb={[{ name: 'Integrations', path: '/docs/#how' }, { name: i.name, path: `/integrations/${i.slug}/` }]}>
+  <article class="doc">
+    <header class="doc__head">
+      <p class="doc__kicker mono">tracker: {i.slug}</p>
+      <h1 class="doc__title" data-split="lines" data-intro>{i.title}</h1>
+      <p class="doc__lede" set:html={inline(i.intro)} />
+    </header>
+    <section class="doc__sec" aria-labelledby="connect">
+      <h2 id="connect">Connecting {i.name}</h2>
+      <p>{i.connect}</p>
+    </section>
+    <section class="doc__sec" aria-labelledby="maps">
+      <h2 id="maps">How {i.name} maps to RixFlow</h2>
+      <ul class="doc__list">{i.maps.map((m) => <li set:html={inline(m)} />)}</ul>
+    </section>
+    <section class="doc__sec" aria-labelledby="readonly">
+      <h2 id="readonly">Read only</h2>
+      <p>{i.readonly}</p>
+    </section>
+    <section class="doc__sec" aria-labelledby="next">
+      <h2 id="next">Get started</h2>
+      <p>Every plan starts with 14 days free. Read the <a class="link" href="/docs/#setup">setup guide</a>, or see RixFlow with {others.map((o, n) => <><a class="link" href={`/integrations/${o.slug}/`}>{o.name}</a>{n === 0 ? ' and ' : ''}</>)}.</p>
+      <p><a class="btn" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Start 14 days free</span></a></p>
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,15 @@
+---
+import type { Block } from '../data/docs';
+import { inline } from '../data/render';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+{blocks.map((b) =>
+  'p' in b ? <p set:html={inline(b.p)} /> :
+  'code' in b ? <pre class="cmdblock"><code>{b.code}</code></pre> :
+  'list' in b ? <ul class="doc__list">{b.list.map((x) => <li set:html={inline(x)} />)}</ul> :
+  <div class="doc__table"><table>
+    <thead><tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{b.table.rows.map((r) => <tr>{r.map((c) => <td set:html={inline(c)} />)}</tr>)}</tbody>
+  </table></div>
+)}
