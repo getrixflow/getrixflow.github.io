@@ -7,7 +7,7 @@ export const site = {
   url: 'https://getrixflow.com',
   description:
     "RixFlow is a Claude Code plugin for teams: pause a task, hand it over, and your teammate's Claude picks it up with the full context. Asana, Jira and Linear.",
-  email: 'h.nikoloski@outlook.com',
+  email: 'support@getrixflow.com',
   buy: 'https://buy.polar.sh/polar_cl_PVWlFJvUAOIw40AbvcfIxOLnsiLnUhmyS7q9V0DImFk',
   github: 'https://github.com/getrixflow',
 };
