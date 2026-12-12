@@ -190,7 +190,7 @@ html:not(.motion) .chapter { opacity: 1; }
 .plan--month { grid-column: 1 / span 6; }
 .plan--year { grid-column: 7 / span 6; }
 .plan__name { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--c-muted); font-weight: 400; }
-.plan__price { font-family: var(--f-display); font-weight: 500; font-size: var(--t-mega); line-height: 0.85; letter-spacing: -0.06em; margin: 0.6rem 0 0.4rem -0.04em; font-variant-numeric: tabular-nums; display: flex; align-items: flex-start; gap: 0.2em; }
+.plan__price { font-family: var(--f-display); font-weight: 500; font-size: var(--t-mega); line-height: 0.85; letter-spacing: -0.06em; margin: 0.6rem 0 0.4rem -0.04em; font-variant-numeric: tabular-nums; display: flex; align-items: flex-start; gap: 0.05em; }
 .plan--month .plan__price { color: var(--c-accent); }
 .plan--year .plan__price { color: var(--c-sam); }
 .plan__cur { font-size: 0.4em; letter-spacing: 0; margin-top: 0.12em; color: var(--c-muted); font-family: var(--f-mono); white-space: nowrap; }
