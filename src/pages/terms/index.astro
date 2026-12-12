@@ -1,38 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site } from '../../data/site';
+import { terms } from '../../data/site';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const html = (s: string) => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a class="link" href="$2">$1</a>');
 ---
-<Base title="Terms, license and privacy" description="The RixFlow license in plain words: what a seat covers, the trial, privacy and how to reach support. Payments are handled by Polar as merchant of record.">
+<Base title={terms.title} markdown="/terms.md" description="The RixFlow license in plain words: what a seat covers, license keys, the 14-day trial, privacy and how to reach support. Payments are handled by Polar as merchant of record.">
   <article class="doc">
     <header class="doc__head">
       <p class="doc__kicker mono">terms.md</p>
-      <h1 class="doc__title" data-split="lines" data-intro>Terms, license and privacy</h1>
-      <p class="doc__lede">The short version. The full license text ships with the plugin in its LICENSE file and is the one that applies.</p>
+      <h1 class="doc__title" data-split="lines" data-intro>{terms.title}</h1>
+      <p class="doc__lede">{terms.lede}</p>
     </header>
-    <section class="doc__sec" aria-labelledby="t-seat">
-      <h2 id="t-seat">What a seat covers</h2>
-      <p>One seat is one person. That person can install RixFlow on any number of their own machines and use it for their own work or their organization's internal work.</p>
-      <p>You may change the code for your own internal use. You may not share it, resell it, give repository access to people outside your seats, or offer it as a hosted service.</p>
-    </section>
-    <section class="doc__sec" aria-labelledby="t-updates">
-      <h2 id="t-updates">License keys and cancelling</h2>
-      <p>Each seat comes with a license key that works on up to 3 machines. RixFlow checks it with Polar about once a day and keeps working for 7 days without a connection. When a subscription or an unpaid trial ends, the key and the repository access end with it and RixFlow stops working. Your team hub and every note in it stay yours: they live in your own git repository.</p>
-    </section>
-    <section class="doc__sec" aria-labelledby="t-pay">
-      <h2 id="t-pay">Payment and trial</h2>
-      <p>Payments, tax and invoices are handled by <a class="link" href="https://polar.sh">Polar</a>, the merchant of record. Every plan starts with a 14-day free trial; cancel before it ends and you are not charged. For billing questions, write to support.</p>
-    </section>
-    <section class="doc__sec" aria-labelledby="t-privacy">
-      <h2 id="t-privacy">Privacy</h2>
-      <p>This website sets no cookies and runs no analytics. RixFlow itself has no server: your notes, messages and settings stay in a git repository your team controls, and your ticket tokens stay on your own machine. The license check sends only your license key and, when a machine is first activated, its computer name to Polar, so you can tell your machines apart in the customer portal. Polar processes your payment details under its own privacy policy.</p>
-    </section>
-    <section class="doc__sec" aria-labelledby="t-warranty">
-      <h2 id="t-warranty">No warranty</h2>
-      <p>RixFlow is provided as it is, without warranty. Liability is limited to the amount you paid for your license.</p>
-    </section>
-    <section class="doc__sec" aria-labelledby="t-contact">
-      <h2 id="t-contact">Support</h2>
-      <p>Questions, bugs and billing: <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
-    </section>
+    {terms.sections.map((s) => (
+      <section class="doc__sec" aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.h}</h2>
+        {s.p.map((p) => <p set:html={html(p)} />)}
+      </section>
+    ))}
   </article>
 </Base>

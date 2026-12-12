@@ -101,3 +101,30 @@ export const faq = [
   { q: 'What happens when I cancel?', a: 'The license key and repository access end with the plan, and RixFlow stops working on your machines. The hub and every note in it stay yours.' },
   { q: 'Does it need to be online?', a: 'It checks the license key with Polar about once a day and keeps working for 7 days without a connection.' },
 ];
+
+// Terms page and its Markdown twin. Links use [text](url).
+export const terms = {
+  title: 'Terms, license and privacy',
+  lede: 'The short version. The full license text ships with the plugin in its LICENSE file and is the one that applies.',
+  sections: [
+    { id: 't-seat', h: 'What a seat covers', p: [
+      "One seat is one person. That person can install RixFlow on any number of their own machines and use it for their own work or their organization's internal work.",
+      'You may change the code for your own internal use. You may not share it, resell it, give repository access to people outside your seats, or offer it as a hosted service.',
+    ] },
+    { id: 't-updates', h: 'License keys and cancelling', p: [
+      'Each seat comes with a license key that works on up to 3 machines. RixFlow checks it with Polar about once a day and keeps working for 7 days without a connection. When a subscription or an unpaid trial ends, the key and the repository access end with it and RixFlow stops working. Your team hub and every note in it stay yours: they live in your own git repository.',
+    ] },
+    { id: 't-pay', h: 'Payment and trial', p: [
+      'Payments, tax and invoices are handled by [Polar](https://polar.sh), the merchant of record. Every plan starts with a 14-day free trial; cancel before it ends and you are not charged. For billing questions, write to support.',
+    ] },
+    { id: 't-privacy', h: 'Privacy', p: [
+      'This website sets no cookies and runs no analytics. RixFlow itself has no server: your notes, messages and settings stay in a git repository your team controls, and your ticket tokens stay on your own machine. The license check sends only your license key and, when a machine is first activated, its computer name to Polar, so you can tell your machines apart in the customer portal. Polar processes your payment details under its own privacy policy.',
+    ] },
+    { id: 't-warranty', h: 'No warranty', p: [
+      'RixFlow is provided as it is, without warranty. Liability is limited to the amount you paid for your license.',
+    ] },
+    { id: 't-contact', h: 'Support', p: [
+      `Questions, bugs and billing: [${site.email}](mailto:${site.email}).`,
+    ] },
+  ],
+};

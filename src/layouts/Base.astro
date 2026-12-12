@@ -1,6 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import { site } from '../data/site';
+import { site, plans, faq } from '../data/site';
 import '../styles/tokens.css';
 import '../styles/engine.css';
 import '../styles/site.css';
@@ -9,22 +9,39 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  // The page's Markdown twin, for agents.
+  markdown?: string;
 }
-const { title, description = site.description, image = '/og.png' } = Astro.props;
+const { title, description = site.description, image = '/og.png', markdown } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL(image, Astro.site ?? site.url).href;
 const path = Astro.url.pathname;
+const org = { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: site.url, logo: `${site.url}/favicon.svg`, email: site.email, sameAs: [site.github] };
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: site.name,
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'macOS, Linux, Windows',
-  description: site.description,
-  url: site.url,
-  offers: [
-    { '@type': 'Offer', price: '9', priceCurrency: 'USD', url: site.buy },
+  '@graph': [
+    org,
+    { '@type': 'WebSite', '@id': `${site.url}/#site`, name: site.name, url: site.url, publisher: { '@id': `${site.url}/#org` } },
+    {
+      '@type': 'SoftwareApplication',
+      name: site.name,
+      applicationCategory: 'DeveloperApplication',
+      applicationSubCategory: 'Claude Code plugin',
+      operatingSystem: 'macOS, Linux, Windows',
+      description: site.description,
+      url: site.url,
+      image: ogImage,
+      publisher: { '@id': `${site.url}/#org` },
+      offers: plans.map((p) => ({
+        '@type': 'Offer', price: p.price, priceCurrency: 'USD', url: site.buy, category: 'subscription',
+        description: `$${p.price} ${p.per}, 14-day free trial`,
+      })),
+    },
+    ...(path === '/' ? [{
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }] : []),
   ],
 };
 ---
@@ -40,6 +57,8 @@ const jsonLd = {
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="This page as Markdown" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
