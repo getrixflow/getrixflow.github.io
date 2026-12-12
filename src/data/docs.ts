@@ -86,6 +86,8 @@ export const docs = {
       ] },
     ] },
     { id: 'updating', h: 'Updating', blocks: [
+      { p: 'Setup offers to turn on automatic updates. With them on, Claude Code installs new RixFlow versions by itself shortly after a session starts. To turn them on yourself: run `/plugin`, open Marketplaces, choose `rixflow` and enable auto-update. After an update, the next session start and the band above the prompt say what is new.' },
+      { p: 'To update by hand:' },
       { code: '/plugin marketplace update rixflow' },
       { p: 'This refreshes the marketplace and updates both plugins. Restart Claude Code afterwards.' },
     ] },
@@ -100,6 +102,10 @@ export const changelog = {
   title: 'Changelog',
   description: 'Every RixFlow release: new features and fixes for the Claude Code handover plugin.',
   releases: [
+    { v: '1.5.1', date: '2026-12-12', items: [
+      'Setup can turn on automatic updates, so Claude Code installs new RixFlow versions by itself.',
+      'After an update, the next session start and the band above the prompt say what is new.',
+    ] },
     { v: '1.5.0', date: '2026-12-12', items: [
       "Autowork: click Start on a ticket and Claude works through your team's own steps, each set to on its own, asks first or never. Live steps are always never.",
       'Each person chooses plan-first (the default) or auto, and can stop Claude earlier than the team allows.',
