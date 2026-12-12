@@ -58,6 +58,7 @@ export default {
       'Link': [
         `<${twin}>; rel="alternate"; type="text/markdown"`,
         '</llms.txt>; rel="describedby"; type="text/plain"',
+        '</docs/>; rel="service-doc"; type="text/html"',
         '</sitemap-index.xml>; rel="sitemap"; type="application/xml"',
       ].join(', '),
     });
