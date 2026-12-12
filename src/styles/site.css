@@ -165,7 +165,7 @@ html:not(.motion) .chapter { opacity: 1; }
 
 /* ---------- Screenshot ---------- */
 .shot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: calc(var(--u) * 6) var(--gutter) calc(var(--u) * 16); align-items: end; }
-.shot__fig { grid-column: 1 / span 8; border: 1px solid var(--c-line); border-radius: var(--radius-term); overflow: clip; background: var(--c-panel); }
+.shot__fig { grid-column: 1 / span 8; }
 .shot__text { grid-column: 9 / span 4; display: grid; gap: 1rem; color: var(--c-muted); }
 .shot__text .h3 { color: var(--c-fg); }
 .trackers { color: var(--c-fg); }
@@ -211,7 +211,7 @@ html:not(.motion) .chapter { opacity: 1; }
 .step__h { font-weight: 500; font-size: var(--t-m); letter-spacing: -0.02em; }
 .step p { color: var(--c-muted); }
 .cmdblock { margin-top: 0.3rem; padding: 0.8rem 0.9rem; background: var(--c-panel); border: 1px solid var(--c-line); border-radius: var(--radius-term); font-family: var(--f-mono); font-size: var(--t-mono); line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
-.setup__fig { grid-column: 7 / span 6; align-self: center; border: 1px solid var(--c-line); border-radius: var(--radius-term); overflow: clip; background: var(--c-panel); }
+.setup__fig { grid-column: 7 / span 6; align-self: center; }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: calc(var(--u) * 6) var(--gutter) calc(var(--u) * 14); }
