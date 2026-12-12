@@ -1,0 +1,5 @@
+name = "getrixflow-site"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "getrixflow.com/*", zone_name = "getrixflow.com" }]
