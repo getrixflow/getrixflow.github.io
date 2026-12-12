@@ -27,3 +27,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A failed ping must not fail the deploy.
+      - run: node scripts/indexnow.mjs
+        continue-on-error: true
