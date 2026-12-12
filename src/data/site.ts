@@ -4,7 +4,7 @@
 export const site = {
   name: 'RixFlow',
   role: 'Async handovers for Claude Code teams',
-  url: 'https://getrixflow.github.io',
+  url: 'https://getrixflow.com',
   description:
     "RixFlow is a Claude Code plugin for teams: pause a task, hand it over, and your teammate's Claude picks it up with the full context. Asana, Jira and Linear.",
   email: 'h.nikoloski@outlook.com',
