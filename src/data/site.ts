@@ -20,21 +20,21 @@ export const hero = {
 
 // The launch film. It has no speech, so `story` is its text version.
 export const film = {
-  heading: 'A handover in 38 seconds.',
+  heading: 'Your agent does the work.',
   cta: 'Watch the film',
   play: 'Play the film',
-  length: '0:38',
-  iso: 'PT38S',
+  length: '0:50',
+  iso: 'PT50S',
   published: '2026-12-22',
-  src: '/assets/film.mp4',
-  poster: '/assets/film-poster.webp',
+  src: '/assets/film-agents.mp4',
+  poster: '/assets/film-agents-poster.webp',
   storyLabel: 'Read what happens',
   story: [
-    'You stop working and your context disappears.',
-    'With RixFlow, alex types /rixflow:handover AB-214 sam. The decisions, the dead ends and the next step are written into one note.',
-    'The note goes through a git repo your team owns, from 17:42 to 09:10 the next morning.',
-    "sam types /rixflow:resume AB-214 from alex, and sam's Claude picks up where alex stopped.",
-    'The RixFlow pane shows the inbox, paused work and the sprint. Asana, Jira and Linear stay read-only.',
+    'You do not have to do it all. alex types /rixflow:start AB-214, and the agent works through the steps the team allows. A person decides what goes live.',
+    'alex types /rixflow:handover AB-214 sam. The agent writes the decisions, the dead ends and the next step into one note.',
+    "alex's agent hands the note to sam's agent. Every agent on the team shares one memory, so no context gets lost.",
+    "At 09:10 the next morning sam types /rixflow:resume AB-214 from alex, and sam's agent picks up where alex stopped.",
+    'sam has time to think. alex has time to relax.',
   ],
 };
 
