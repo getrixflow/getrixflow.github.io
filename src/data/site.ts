@@ -18,6 +18,26 @@ export const hero = {
     'RixFlow gives every Claude Code session on your team one shared memory: a private git repo you own. Pause tonight, and tomorrow the next person starts with everything you knew.',
 };
 
+// The launch film. It has no speech, so `story` is its text version.
+export const film = {
+  heading: 'A handover in 38 seconds.',
+  cta: 'Watch the film',
+  play: 'Play the film',
+  length: '0:38',
+  iso: 'PT38S',
+  published: '2026-12-22',
+  src: '/assets/film.mp4',
+  poster: '/assets/film-poster.webp',
+  storyLabel: 'Read what happens',
+  story: [
+    'You stop working and your context disappears.',
+    'With RixFlow, alex types /rixflow:handover AB-214 sam. The decisions, the dead ends and the next step are written into one note.',
+    'The note goes through a git repo your team owns, from 17:42 to 09:10 the next morning.',
+    "sam types /rixflow:resume AB-214 from alex, and sam's Claude picks up where alex stopped.",
+    'The RixFlow pane shows the inbox, paused work and the sprint. Asana, Jira and Linear stay read-only.',
+  ],
+};
+
 // The checkpoint is RixFlow's real note format: goal, done, decisions, dead ends, next.
 export const note = {
   task: 'AB-214',

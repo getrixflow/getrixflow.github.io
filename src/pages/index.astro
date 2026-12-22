@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, hero, note, chapters, plate, trackers, safety, plans, included, setup, faq } from '../data/site';
+import { site, hero, film, note, chapters, plate, trackers, safety, plans, included, setup, faq } from '../data/site';
 ---
 <Base markdown="/index.md">
   <section class="hero" aria-labelledby="hero-title">
@@ -10,6 +10,7 @@ import { site, hero, note, chapters, plate, trackers, safety, plans, included, s
       <p class="hero__lede" data-reveal="up" data-intro data-delay="0.35">{hero.lede}</p>
       <div class="hero__cta" data-reveal="up" data-intro data-delay="0.45">
         <a class="btn" href={site.buy} data-fill><span class="btn__fill" aria-hidden="true"></span><span class="btn__label">Start 14 days free</span></a>
+        <a class="arrow" href="#film" data-film-link>{film.cta} <span aria-hidden="true">▸</span></a>
         <a class="arrow" href="#handover">See a handover <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -26,6 +27,21 @@ Synced to the hub.</pre>
 Picking up {note.task} where alex stopped.<span class="caret" aria-hidden="true"></span></pre>
       </figure>
     </div>
+  </section>
+
+  <section id="film" class="film" aria-labelledby="film-title" data-film>
+    <h2 id="film-title" class="h2 film__h">{film.heading}</h2>
+    <div class="film__frame">
+      <video class="film__video" src={film.src} poster={film.poster} width="1920" height="1080" preload="none" controls playsinline aria-labelledby="film-title" aria-describedby="film-story"></video>
+      <button class="film__play" type="button" data-film-play hidden>
+        <span class="film__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+        <span class="film__label">{film.play} <span class="mono">{film.length}</span></span>
+      </button>
+    </div>
+    <details class="film__story">
+      <summary>{film.storyLabel}</summary>
+      <div id="film-story">{film.story.map((s) => (<p>{s}</p>))}</div>
+    </details>
   </section>
 
   <section id="handover" class="handover" aria-labelledby="handover-title" data-handover>

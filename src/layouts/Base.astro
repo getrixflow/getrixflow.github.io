@@ -1,6 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import { site, plans, faq } from '../data/site';
+import { site, film, plans, faq } from '../data/site';
 import { SEARCH_DOCS, SEARCH_ENDPOINT, SEARCH_INSTRUCTIONS } from '../data/agents';
 import '../styles/tokens.css';
 import '../styles/engine.css';
@@ -48,6 +48,10 @@ const jsonLd = {
       })),
     }] : []),
     ...(path === '/' ? [{
+      '@type': 'VideoObject', name: `${site.name}: ${film.heading}`, description: film.story.join(' '),
+      contentUrl: new URL(film.src, site.url).href, thumbnailUrl: new URL(film.poster, site.url).href,
+      uploadDate: film.published, duration: film.iso, publisher: { '@id': `${site.url}/#org` },
+    }, {
       '@type': 'FAQPage',
       mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     }] : []),

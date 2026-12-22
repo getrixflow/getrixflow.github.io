@@ -2,7 +2,7 @@
 import { docs, changelog, integrations, type Integration } from './docs';
 import { blockMd } from './render';
 import { agentFrontMatter } from './agents';
-import { site, hero, note, chapters, plate, trackers, safety, plans, included, setup, faq, terms } from './site';
+import { site, hero, film, note, chapters, plate, trackers, safety, plans, included, setup, faq, terms } from './site';
 
 const abs = (path: string) => new URL(path, site.url).href;
 
@@ -18,6 +18,12 @@ export function homeMarkdown(): string {
     `- Pricing: ${abs('/#pricing')}`,
     `- Terms, license and privacy: ${abs('/terms/')}`,
     `- Support: ${site.email}`,
+    '',
+    `## Film: ${film.heading}`,
+    '',
+    `Video (${film.length}): ${abs(film.src)}`,
+    '',
+    ...film.story.map((x) => `- ${x}`),
     '',
     '## How a handover works',
     '',

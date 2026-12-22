@@ -26,6 +26,7 @@ export function setupMotion() {
   });
 
   buttonFill();
+  film();
   handover();
 }
 
@@ -60,6 +61,42 @@ function buttonFill() {
       });
     });
     return () => off.forEach((f) => f());
+  });
+}
+
+// The film: native controls without JS. With JS a poster button covers them until it plays,
+// and nothing is downloaded before that.
+function film() {
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-film]');
+    const video = root?.querySelector('video');
+    const button = root?.querySelector<HTMLButtonElement>('[data-film-play]');
+    const link = document.querySelector<HTMLAnchorElement>('[data-film-link]');
+    if (!video || !button) return;
+    const cover = (on: boolean) => { button.hidden = !on; video.controls = !on; };
+    const play = () => {
+      cover(false);
+      video.focus({ preventScroll: true });
+      video.play().catch(() => {}); // blocked or failed: the native controls are there
+    };
+    // Back to the poster at the end, without pulling focus from someone who moved on.
+    const ended = () => {
+      const had = document.activeElement === video;
+      if (document.fullscreenElement === video) void document.exitFullscreen();
+      video.load();
+      cover(true);
+      if (had) button.focus({ preventScroll: true });
+    };
+    cover(true);
+    button.addEventListener('click', play);
+    link?.addEventListener('click', play); // the anchor still scrolls to the film
+    video.addEventListener('ended', ended);
+    return () => {
+      video.pause();
+      button.removeEventListener('click', play);
+      link?.removeEventListener('click', play);
+      video.removeEventListener('ended', ended);
+    };
   });
 }
 
