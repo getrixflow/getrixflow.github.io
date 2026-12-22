@@ -20,21 +20,21 @@ export const hero = {
 
 // The launch film. It has no speech, so `story` is its text version.
 export const film = {
-  heading: 'Your agent does the work.',
+  heading: 'Your agent hands it over.',
   cta: 'Watch the film',
   play: 'Play the film',
-  length: '0:50',
-  iso: 'PT50S',
+  length: '0:44',
+  iso: 'PT44S',
   published: '2026-12-22',
-  src: '/assets/film-agents.mp4',
-  poster: '/assets/film-agents-poster.webp',
+  src: '/assets/film-handover.mp4',
+  poster: '/assets/film-handover-poster.webp',
   storyLabel: 'Read what happens',
   story: [
-    'You do not have to do it all. alex types /rixflow:start AB-214, and the agent works through the steps the team allows. A person decides what goes live.',
-    'alex types /rixflow:handover AB-214 sam. The agent writes the decisions, the dead ends and the next step into one note.',
-    "alex's agent hands the note to sam's agent. Every agent on the team shares one memory, so no context gets lost.",
-    "At 09:10 the next morning sam types /rixflow:resume AB-214 from alex, and sam's agent picks up where alex stopped.",
-    'sam has time to think. alex has time to relax.',
+    "Your Claude knows the whole task. Your teammate's Claude knows nothing.",
+    'alex stops mid-task and types /rixflow:handover AB-214 sam. The agent writes the goal, what is done, the dead ends and the next step into one note.',
+    "alex's agent hands the note to sam's agent through a git repo your team owns, from 17:42 to 09:10. One shared memory, so no context gets lost.",
+    "sam types /rixflow:resume AB-214 from alex, and sam's agent carries on. The RixFlow pane shows the inbox, paused work and the sprint.",
+    'The agent does the work: code on its own, stage asks first. You decide what goes live, and you get more time to think and relax.',
   ],
 };
 
