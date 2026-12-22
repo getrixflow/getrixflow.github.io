@@ -27,6 +27,7 @@ export function setupMotion() {
 
   buttonFill();
   film();
+  filmStory();
   handover();
 }
 
@@ -97,6 +98,52 @@ function film() {
       link?.removeEventListener('click', play);
       video.removeEventListener('ended', ended);
     };
+  });
+}
+
+// "Read what happens" opens and closes smoothly. Without JS or with reduced motion it is a plain <details>.
+function filmStory() {
+  onPage(() => {
+    const story = document.querySelector<HTMLDetailsElement>('.film__story');
+    const summary = story?.querySelector('summary');
+    const body = story?.querySelector<HTMLElement>('#film-story');
+    if (!story || !summary || !body) return;
+    // The page below moves, so the scroll scenes need their positions again.
+    const settle = () => ScrollTrigger.refresh();
+    if (prefersReducedMotion()) {
+      story.addEventListener('toggle', settle);
+      return () => story.removeEventListener('toggle', settle);
+    }
+    const lines = [...body.children];
+    let tl: gsap.core.Timeline | null = null;
+    let open = story.open;
+    const toggle = (e: Event) => {
+      e.preventDefault();
+      open = !open;
+      tl?.kill();
+      const from = story.open ? body.offsetHeight : 0;
+      story.open = true;
+      story.classList.toggle('is-closing', !open);
+      gsap.set(body, { height: 'auto', overflow: 'clip' });
+      if (open) {
+        if (!from) gsap.set(lines, { y: 28, autoAlpha: 0 });
+        tl = gsap.timeline({ onComplete: () => { gsap.set(body, { clearProps: 'height,overflow' }); settle(); } })
+          .from(body, { height: from, duration: 0.8, ease: ease.out }, 0)
+          .to(lines, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.07, ease: ease.out }, 0.08);
+      } else {
+        gsap.set(body, { height: from });
+        tl = gsap.timeline({ onComplete: () => {
+          story.open = false;
+          story.classList.remove('is-closing');
+          gsap.set(body, { clearProps: 'height,overflow' });
+          settle();
+        } })
+          .to(lines, { y: 12, autoAlpha: 0, duration: 0.3, stagger: { each: 0.03, from: 'end' }, ease: 'power2.in' }, 0)
+          .to(body, { height: 0, duration: 0.55, ease: ease.inOut }, 0.1);
+      }
+    };
+    summary.addEventListener('click', toggle);
+    return () => { tl?.kill(); summary.removeEventListener('click', toggle); };
   });
 }
 

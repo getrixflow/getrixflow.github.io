@@ -112,7 +112,7 @@ html:not(.motion) .btn:focus-visible .btn__fill { clip-path: none; }
 /* ---------- Film ---------- */
 .film { padding: calc(var(--u) * 6) var(--gutter) calc(var(--u) * 10); scroll-margin-top: 0; }
 .film__h { margin-bottom: calc(var(--u) * 3); }
-.film__frame { position: relative; aspect-ratio: 16 / 9; width: min(100%, (100svh - 15rem) * 16 / 9); min-width: min(100%, 20rem); background: var(--c-panel); border: 1px solid var(--c-line); border-radius: var(--radius-term); overflow: clip; }
+.film__frame { position: relative; margin-inline: auto; aspect-ratio: 16 / 9; width: min(100%, (100svh - 15rem) * 16 / 9); min-width: min(100%, 20rem); background: var(--c-panel); border: 1px solid var(--c-line); border-radius: var(--radius-term); overflow: clip; }
 .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .film__play { position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; padding: clamp(0.8rem, 2vw, 1.6rem); border: 0; background: none; color: var(--c-fg); font: inherit; cursor: pointer; }
 .film__play[hidden] { display: none; }
@@ -122,6 +122,7 @@ html:not(.motion) .btn:focus-visible .btn__fill { clip-path: none; }
 .film__label .mono { margin-left: 0.5rem; color: var(--c-muted); }
 /* Small screens: only the length shows, so the label stays off the poster's text. The name stays for screen readers. */
 @media (max-width: 767px) {
+  .film__play { flex-direction: row-reverse; }
   .film__label { font-size: 0; padding: 0.35rem 0.5rem; }
   .film__label .mono { font-size: var(--t-xs); margin-left: 0; }
   .film__icon { width: 44px; }
@@ -129,11 +130,17 @@ html:not(.motion) .btn:focus-visible .btn__fill { clip-path: none; }
 @media (hover: hover) { .film__play:hover .film__icon { scale: 1.12; } }
 .film__play:focus-visible .film__icon { scale: 1.12; }
 @media (prefers-reduced-motion: reduce) { .film__icon { transition: none; } }
-.film__story { margin-top: 0.8rem; color: var(--c-muted); font-size: var(--t-s); }
-.film__story summary { width: fit-content; min-height: 44px; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--c-fg); }
-.film__story summary::before { content: '+'; color: var(--c-accent); font-family: var(--f-mono); }
-.film__story[open] summary::before { content: '-'; }
-.film__story p { max-width: 62ch; line-height: 1.5; margin-bottom: 0.5rem; }
+.film__story { margin-top: calc(var(--u) * 1.6); color: var(--c-muted); font-size: var(--t-body); }
+.film__story summary { width: fit-content; margin-inline: auto; min-height: 48px; display: flex; align-items: center; gap: 0.7rem; cursor: pointer; color: var(--c-fg); font-size: var(--t-m); font-weight: 500; letter-spacing: -0.02em; list-style: none; padding-inline: 0.6rem; transition: color 0.3s; }
+.film__story summary::-webkit-details-marker { display: none; }
+.film__story summary::before { content: '+'; display: inline-block; line-height: 1; color: var(--c-accent); font-family: var(--f-mono); transition: rotate 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.film__story[open]:not(.is-closing) summary::before { rotate: 135deg; }
+@media (hover: hover) { .film__story summary:hover { color: var(--c-accent); } }
+@media (prefers-reduced-motion: reduce) { .film__story summary::before { transition: none; } }
+#film-story { padding-top: 0.8rem; }
+/* Own background: the centre hairline must not run through the text. */
+.film__story summary, .film__story p { background: var(--c-bg); }
+.film__story p { max-width: 62ch; line-height: 1.5; margin: 0 auto; padding-bottom: 0.5rem; }
 
 /* ---------- Handover (signature) ---------- */
 .handover { height: 360svh; border-top: 1px solid var(--c-line); }
@@ -144,7 +151,7 @@ html:not(.motion) .btn:focus-visible .btn__fill { clip-path: none; }
 .handover__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
 .handover__head .h2 { grid-column: 1 / span 5; font-size: var(--t-l); }
 .chapters { grid-column: 7 / span 6; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-.chapter { border-top: 1px solid var(--c-line); padding-top: 0.8rem; opacity: 0.38; transition: opacity 0.5s, border-color 0.5s; }
+.chapter { border-top: 1px solid var(--c-line); padding-top: 0.8rem; opacity: 0.8; transition: opacity 0.5s, border-color 0.5s; }
 .chapter.is-on { opacity: 1; border-top-color: var(--who-c, var(--c-fg)); }
 .chapter[data-who='alex'] { --who-c: var(--c-accent); }
 .chapter[data-who='sam'] { --who-c: var(--c-sam); }
