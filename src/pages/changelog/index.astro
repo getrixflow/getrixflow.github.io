@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { changelog } from '../../data/docs';
 import { inline } from '../../data/render';
 ---
-<Base title="Changelog" description={changelog.description} markdown="/changelog.md" breadcrumb={[{ name: 'Changelog', path: '/changelog/' }]}>
+<Base title="Changelog: new features and fixes" description={changelog.description} markdown="/changelog.md" breadcrumb={[{ name: 'Changelog', path: '/changelog/' }]}>
   <article class="doc">
     <header class="doc__head">
       <p class="doc__kicker mono">git log --tags</p>

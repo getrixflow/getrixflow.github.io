@@ -10,12 +10,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  // Error pages: keep out of search and without a canonical address.
+  noindex?: boolean;
   // The page's Markdown twin, for agents.
   markdown?: string;
   // Trail below Home, for BreadcrumbList structured data.
   breadcrumb?: { name: string; path: string }[];
 }
-const { title, description = site.description, image = '/og.png', markdown, breadcrumb } = Astro.props;
+const { title, description = site.description, image = '/og.png', noindex = false, markdown, breadcrumb } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL(image, Astro.site ?? site.url).href;
@@ -65,7 +67,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0f0e0d" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -84,6 +86,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
